@@ -201,7 +201,7 @@ class QuizController extends Controller
   public function saveAnswers($request){
     $answer = new Answers;
     $answer->site_id = config('site.SITE_ID');
-    $answer->data = \GuzzleHttp\json_encode($request->all());
+    $answer->data = json_encode($request->all(), JSON_THROW_ON_ERROR);
     $answer->save();
   }
 
